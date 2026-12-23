@@ -20,7 +20,7 @@ else
   encoder=ebdddc936f61e14049a2d4b549a412b8a40deeff6540e58a9f2a2da9e6b18894
   probe=fa3add0ce901f7241abe0dfc0155d958fc834aca3f8ce61f87cc712ae669c1e0
 fi
-release=v0.9.0
+release=v0.9.1
 root="$HOME/.video-montage"
 dir="$root/$release-$arch"
 mkdir -p "$root"

@@ -1,6 +1,6 @@
 {
   "name": "video-montage-installer",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "private": true,
   "description": "Video studio for Codex, Claude Code and Antigravity: installs locally on macOS and Windows",
   "bin": {
