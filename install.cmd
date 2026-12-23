@@ -5,7 +5,7 @@ rem install.cmd codex^|claude^|cursor^|claude-desktop [studio]        connects o
 set "client=%~1"
 if not defined client set "client=project"
 if not defined VM_PROJECT set "VM_PROJECT=%CD%"
-set "release=v0.9.1"
+set "release=v0.9.2"
 set "root=%USERPROFILE%\.video-montage"
 if defined VM_ROOT set "root=%VM_ROOT%"
 set "dir=%root%\%release%-x64"
@@ -16,7 +16,7 @@ echo [1/4] Downloading Video Montage...
 set "stage=%root%\.install-%RANDOM%-%RANDOM%"
 mkdir "%stage%\app" || exit /b 1
 if defined VM_PACKAGE copy /y "%VM_PACKAGE%" "%stage%\package.zip.part" >nul
-call :fetch "https://github.com/ilyasazelkhanov-hash/video-montage/releases/download/%release%/video-montage-windows-x64.zip" "%stage%\package.zip" "6b98a57cf9b0dfff2dbbf4030be11de075b8ac3146c7eb5d2596118b2a95edab" || exit /b 1
+call :fetch "https://github.com/ilyasazelkhanov-hash/video-montage/releases/download/%release%/video-montage-windows-x64.zip" "%stage%\package.zip" "a9cc7f3adc0e17ea58cf3953a62d4747bfd0d32ae06b430c942dca299612ecea" || exit /b 1
 "%SystemRoot%\System32\tar.exe" -xf "%stage%\package.zip" -C "%stage%\app" || exit /b 1
 move "%stage%\app" "%dir%" >nul || exit /b 1
 del "%stage%\package.zip"
