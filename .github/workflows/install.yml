@@ -1,0 +1,23 @@
+name: Install from release
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: A folder becomes a video project
+        run: node install.cjs project "${{ runner.temp }}/My videos"
+      - name: The project is wired and the server answers
+        run: node verify.cjs "${{ runner.temp }}/My videos"
