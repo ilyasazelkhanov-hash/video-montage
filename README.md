@@ -91,8 +91,8 @@
 
 ```powershell
 $f = Join-Path $env:TEMP 'video-montage-install.cmd'
-curl.exe -fsSL --retry 3 https://github.com/ilyasazelkhanov-hash/video-montage/releases/download/v0.9.3/install.cmd -o $f
-if ($LASTEXITCODE -ne 0 -or (certutil.exe -hashfile $f SHA256)[1] -ne 'E363CD7D295C970ABE39CE9DC622F6706A9B0EDE115711433CBDCB3BB6ABD8E3') { throw 'Installer checksum failed' }
+curl.exe -fsSL --retry 3 https://github.com/ilyasazelkhanov-hash/video-montage/releases/download/v0.9.2/install.cmd -o $f
+if ($LASTEXITCODE -ne 0 -or (certutil.exe -hashfile $f SHA256)[1] -ne 'DD07E24424074F40A13F249035922561F56245014919C8AD7C0D33BE552B0318') { throw 'Installer checksum failed' }
 & $f project
 ```
 
